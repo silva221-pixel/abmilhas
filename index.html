@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ABmilhas Pro - Orçador</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>✈️ ABmilhas Pro</h1>
+        <p class="sub">Orçamentos rápidos para vendedores de milhas</p>
+
+        <div class="grupo">
+            <label>Trecho</label>
+            <div class="linha">
+                <input type="text" id="origem" placeholder="Origem">
+                <input type="text" id="destino" placeholder="Destino">
+            </div>
+        </div>
+
+        <div class="grupo">
+            <label>Datas</label>
+            <div class="linha">
+                <input type="date" id="ida">
+                <input type="date" id="volta">
+            </div>
+        </div>
+
+        <div class="grupo">
+            <label>Passageiros</label>
+            <div class="linha">
+                <input type="number" id="adultos" placeholder="👨" min="1">
+                <input type="number" id="criancas" placeholder="👶" min="0">
+            </div>
+        </div>
+
+        <div class="grupo">
+            <label>Extras</label>
+            <div class="linha">
+                <input type="number" id="malas" placeholder="🧳" min="0">
+                <input type="number" id="pets" placeholder="🐶" min="0">
+            </div>
+        </div>
+
+        <div class="grupo">
+            <label>Milhas</label>
+            <div class="linha">
+                <input type="number" id="milhas" placeholder="Milhas">
+                <input type="number" id="milheiro" placeholder="R$/milheiro">
+            </div>
+        </div>
+
+        <div class="grupo">
+            <label>Configuração</label>
+            <div class="linha">
+                <input type="number" id="bonus" placeholder="Bônus %">
+                <input type="number" id="margem" placeholder="Lucro %">
+            </div>
+        </div>
+
+        <input type="number" id="taxa" placeholder="Taxa embarque">
+
+        <button onclick="gerarOrcamento()" class="gerar">
+            Gerar
+        </button>
+        <button onclick="gerarPDF()">📄 Gerar PDF</button>
+
+        <div id="resultado" class="resultado"></div>
+    </div>
+
+    <div id="areaPDF" class="pdf-hidden">
+        <div class="pdf-container">
+            <h1>ABmilhas</h1>
+            <h2>Orçamento de Passagem</h2>
+
+            <p id="pdfConteudo"></p>
+
+            <div class="pdf-valor">
+                <h2 id="pdfValor"></h2>
+            </div>
+
+            <p class="pdf-rodape">
+                Pagamento via Pix ou cartão.<br>
+                Emissão sujeita à disponibilidade.
+            </p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

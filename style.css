@@ -1,0 +1,169 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f172a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  color: white;
+}
+
+.card {
+  background: #111827;
+  padding: 20px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.grupo label {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.linha {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 8px;
+  border: none;
+  background: #1f2937;
+  color: white;
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+.gerar {
+  background: #2563eb;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.resultado {
+  background: #16a34a;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.resultado span {
+  font-size: 12px;
+  opacity: 0.7;
+  display: block;
+}
+
+.resultado strong {
+  font-size: 26px;
+}
+
+/* Animação do resultado */
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.resultado.animar {
+  animation: aparecer 0.4s ease-out;
+}
+
+.pdf-container {
+  font-family: Arial, sans-serif;
+  padding: 40px;
+}
+
+.pdf-container h1 {
+  color: #0066cc;
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.pdf-container h2 {
+  margin-bottom: 20px;
+}
+
+.pdf-valor {
+  margin-top: 40px;
+  padding: 20px;
+  background: #eef6ff;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #0066cc;
+}
+
+.pdf-hidden {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 800px;
+  background: white;
+  color: black;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 10px;
+  }
+
+  .card {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .linha {
+    flex-direction: column;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  .resultado strong {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 768px) {
+
+  .container {
+    max-width: 600px;
+  }
+
+  .card {
+    padding: 30px;
+  }
+
+  .linha {
+    gap: 15px;
+  }
+}
